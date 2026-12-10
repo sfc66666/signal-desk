@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Desk — DeFi Launch Radar</title>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="../data.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-grid">
+      <div>
+        <div class="source"><span class="source-dot"></span> DEFI LAUNCH RADAR</div>
+        <h1>Signal Desk</h1>
+        <p>Rank protocols with no token in the snapshot and see what a launch might be worth.</p>
+      </div>
+      <dl class="snapshot-facts">
+        <div><dt>Snapshot (UTC)</dt><dd id="snapshot-day"></dd></div>
+        <div><dt>Candidates</dt><dd id="candidate-total"></dd></div>
+        <div><dt>Priced peers</dt><dd id="peer-total"></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="board" aria-label="Protocol board">
+      <div class="toolbar">
+        <div class="segments" aria-label="Candidate group">
+          <button type="button" id="group-all" data-group="all" aria-pressed="true">All candidates</button>
+          <button type="button" id="group-watchlist" data-group="watchlist" aria-pressed="false">Watchlist</button>
+          <button type="button" id="group-early" data-group="early" aria-pressed="false">Early finds</button>
+        </div>
+        <div class="filters">
+          <label for="query" class="sr-only">Search protocols</label>
+          <input type="search" id="query" placeholder="Search protocols" autocomplete="off">
+          <label for="category" class="sr-only">Category</label>
+          <select id="category"><option value="">All categories</option></select>
+          <label for="chain" class="sr-only">Network</label>
+          <select id="chain"><option value="">All networks</option></select>
+        </div>
+      </div>
+      <div class="workspace">
+        <div class="board-card">
+          <div class="board-caption">
+            <h2>Launch board</h2>
+            <span id="match-count" role="status"></span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Rank</th>
+                  <th scope="col">Protocol</th>
+                  <th scope="col" data-sort-column="tvl"><button type="button" id="sort-tvl" data-sort="tvl">TVL <span></span></button></th>
+                  <th scope="col" data-sort-column="growth"><button type="button" id="sort-growth" data-sort="growth">7d TVL <span></span></button></th>
+                  <th scope="col" aria-sort="descending" data-sort-column="value"><button type="button" id="sort-value" data-sort="value">Base value <span>↓</span></button></th>
+                  <th scope="col" title="Low to high peer scenario on a common logarithmic scale">Scenario range</th>
+                </tr>
+              </thead>
+              <tbody id="protocol-rows"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span id="page-label"></span>
+            <div>
+              <button type="button" id="previous" aria-label="Previous page">←</button>
+              <button type="button" id="next" aria-label="Next page">→</button>
+            </div>
+          </div>
+        </div>
+        <aside id="summary" aria-labelledby="brief-title" class="summary"></aside>
+      </div>
+      <p class="footnote">Source: sealed DeFiLlama snapshot. Estimates are conditional market-cap scenarios. Token status and trial availability may have changed since the snapshot.</p>
+    </section>
+    <section id="detail" aria-label="Protocol detail" hidden></section>
+    <noscript><p>Enable JavaScript to search the snapshot and open protocol launch briefs.</p></noscript>
+  </main>
+</body>
+</html>

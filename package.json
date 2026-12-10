@@ -1,0 +1,6 @@
+{
+  "name": "token-signal-desk",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" }
+}
